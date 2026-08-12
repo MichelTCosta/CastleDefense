@@ -11,17 +11,23 @@ public class StacionaryWeapon : MonoBehaviour
     [Header("References")]
     public Transform target;
     [SerializeField]private Transform weaponHolder;
+    private EnemyWaveSpawner waveSpawner;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        waveSpawner = FindFirstObjectByType<EnemyWaveSpawner>();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         AttackTarget();
+
+        if(waveSpawner.closestTarget != null)
+        {
+            target = waveSpawner.closestTarget;
+        }
     }
 
     void AttackTarget()

@@ -3,6 +3,8 @@ using UnityEngine;
 public class EnemyBaseStats : MonoBehaviour, IDamageable
 {
     [SerializeField]private int health;
+
+    public EnemyWaveSpawner waveSpawner;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -27,6 +29,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
 
     private void Death()
     {
+        waveSpawner.RemoveFromList(transform);
         Destroy(this.gameObject);
     }
 }
