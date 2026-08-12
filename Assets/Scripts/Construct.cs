@@ -1,0 +1,53 @@
+using System;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.InputSystem;
+public class Construct : MonoBehaviour
+{
+    [SerializeField] private LayerMask constructLayer;
+    [SerializeField] private float rayDistance;
+
+    [SerializeField] private GameObject selectedConstruction;
+
+    InputSystem_Actions inputActions;
+
+
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Awake()
+    {
+        inputActions = new InputSystem_Actions();
+    }
+
+    void OnEnable()
+    {
+        inputActions.Player.Attack.performed += CheckLayer;
+        inputActions.Player.Enable();
+    }
+
+    void OnDisable()
+    {
+        inputActions.Player.Attack.performed -= CheckLayer;
+        inputActions.Player.Disable();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    void CheckLayer(InputAction.CallbackContext ctx)
+    {
+        if(selectedConstruction == null) return;
+        RaycastHit hit;
+        if(Physics.Raycast(transform.position, Vector3.forward, out hit, rayDistance, constructLayer))
+        {
+            hit.collider.GetComponent<SpawnConstruction>().PlaceConstruction(selectedConstruction);
+        }
+    }
+
+
+
+
+}

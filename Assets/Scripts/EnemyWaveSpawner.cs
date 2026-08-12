@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Collections;
-using System.Runtime.CompilerServices;
+
 public class EnemyWaveSpawner : MonoBehaviour
 {
     [SerializeField]private Transform[] enemySpawns;
@@ -21,10 +21,6 @@ public class EnemyWaveSpawner : MonoBehaviour
     [SerializeField]private int spawnedEnemysLimit;
     public float timeBetweenWavesCounter;
 
-
-
-
-    
 
     [SerializeField]private Transform objectiveTransform;
 
@@ -55,7 +51,6 @@ public class EnemyWaveSpawner : MonoBehaviour
 
 
 
-
     }
 
 
@@ -65,7 +60,7 @@ public class EnemyWaveSpawner : MonoBehaviour
     {
         for (int i = 0; i < enemyWaveNumbers; i++)
         {
-            Debug.Log(i);
+
             if(aliveEnemys.Count >= spawnedEnemysLimit) blockSpawns = true;
             if(blockSpawns) return;
 
@@ -78,7 +73,6 @@ public class EnemyWaveSpawner : MonoBehaviour
             enemy.GetComponent<EnemyBaseStats>().waveSpawner = this;
                 
             
-
         }
     }
     
@@ -86,6 +80,7 @@ public class EnemyWaveSpawner : MonoBehaviour
     void FixedUpdate()
     {
         FindClosestTarget();
+
         if(isSpawning && numberOfEnemysSpawned == enemyWaveNumbers && aliveEnemys.Count <= 0)
         {
             float nextWaveNumbers = enemyWaveNumbers * nextWaveMultiplayer;
