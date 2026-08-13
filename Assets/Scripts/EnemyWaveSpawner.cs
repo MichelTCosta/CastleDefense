@@ -106,13 +106,13 @@ public class EnemyWaveSpawner : MonoBehaviour
             for (int i = 0; i < aliveEnemys.Count ; i++)
             {
                 Transform enemyTransfrom =  aliveEnemys[i];
-                float distance  = (enemyTransfrom.position - objectiveTransform.position).sqrMagnitude;
+                float distance  = (objectiveTransform.position - enemyTransfrom.position).sqrMagnitude;
                 if(i == 0) //Gets the first enemy on the list and set it as the closest to the player
                 {
                     enemyDistaceObjective = distance; 
                     closestTarget = aliveEnemys[i];
                 }
-                else if(distance < enemyDistaceObjective * enemyDistaceObjective)//Check last closest and next in list to find new closest
+                else if(distance < enemyDistaceObjective)//Check last closest and next in list to find new closest
                 {                                                           
                     enemyDistaceObjective = distance; 
                     closestTarget = aliveEnemys[i];

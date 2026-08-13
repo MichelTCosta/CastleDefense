@@ -111,6 +111,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseStats
   health: 5
+  waveSpawner: {fileID: 0}
+  enemyXPDrop: 2
 --- !u!1 &20864254968843412
 GameObject:
   m_ObjectHideFlags: 0
