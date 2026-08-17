@@ -9,28 +9,30 @@ public enum StatType{health, damage, firerate}
 [CreateAssetMenu(fileName = "UpgradeName", menuName = "Upgrades/New Upgrade")]
 public class UpgradeData : ScriptableObject
 {
-public string upgradeName;
-public UpgradeType typeOfTheUpgrade;
-public string UpgradeDescription;
+
+    
+    public string upgradeName;
+    public UpgradeType typeOfTheUpgrade;
+    public string UpgradeDescription;
 
 
 
-[Header("Necessary For Upgrade")]
-[Tooltip("List of Upgrades already chosen to this new upgrade")]
-public List<UpgradeData> necessaryUpgrades;
+    [Header("Necessary For Upgrade")]
+    [Tooltip("List of Upgrades already chosen to this new upgrade")]
+    public List<UpgradeData> necessaryUpgrades;
 
 
 
-[Header("StatBoost Config")]
-public StatType statToUpgrade;
-public ItemToUpgrade itemType;
+    [Header("StatBoost Config")]
+    public StatType statToUpgrade;
+    public ItemToUpgrade itemType;
 
-[Tooltip("Use INT values to damage and health, and use FLOAT values to firerate")]
-public float value;
+    [Tooltip("Use INT values to damage and health, and use FLOAT values to firerate")]
+    public float value;
 
-[Header("Mechanic Config")]
+    [Header("Mechanic Config")]
 
-public GameObject mecanicObject;
+    public GameObject mechanicObject;
 
 
 

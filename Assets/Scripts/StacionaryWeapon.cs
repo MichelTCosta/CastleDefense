@@ -1,11 +1,19 @@
 using UnityEngine;
 
+public enum BulletEffects{Poison, Bleed, Incendiary, Normal}
 public class StacionaryWeapon : MonoBehaviour
 {
     [Header("Stats")]
     public int damage;
     public float rateOfFire;
     private float nextFireTime;
+
+    [Header("Bullet Effects Config")]
+    public BulletEffects effectsOnBullet;
+    public float chanceToHit;
+    public int effectDamage;
+    public float effectDuration;
+    public float effectDamageCooldown;
 
 
     [Header("References")]
@@ -44,7 +52,9 @@ public class StacionaryWeapon : MonoBehaviour
 
     void Shoot()
     {
-        target.GetComponent<EnemyBaseStats>().TakeDamage(damage);
+        EnemyBaseStats enemy = target.GetComponent<EnemyBaseStats>();
+        enemy.TakeDamage(damage);
+        enemy.ApplyEfffects(effectsOnBullet,chanceToHit, effectDamage, effectDuration, effectDamageCooldown);
     }
 
 }

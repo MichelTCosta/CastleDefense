@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class UpgradeManager : MonoBehaviour
 {
 
-    
-    public List<GameObject> pistols;
-    public List<GameObject> submachineGuns;
-    public List<GameObject> assaultRifles;
-    public List<GameObject> precisionRifles;
-    public List<GameObject> lightMachineGuns;
+    public List<GameObject> allWeapons = new List<GameObject>();
+    public List<GameObject> pistols = new List<GameObject>();
+    public List<GameObject> submachineGuns = new List<GameObject>();
+    public List<GameObject> assaultRifles = new List<GameObject>();
+    public List<GameObject> precisionRifles = new List<GameObject>();
+    public List<GameObject> lightMachineGuns = new List<GameObject>();
     public ObjectiveHealth gateObjective;
 
 
@@ -73,9 +74,47 @@ public class UpgradeManager : MonoBehaviour
                 gateObjective.maxHealth += (int)value;
             break;
         }
-            
+    }
+
+
+    public void BulletUpgrade(TypeOfBulletUpgrade typeOfBullet, float value)
+    {
+        UpdateAllWeaponsList();
+
+        switch (typeOfBullet)
+        {
+            case TypeOfBulletUpgrade.ChanceToHit:
+                foreach (var weapon in allWeapons) weapon.GetComponent<StacionaryWeapon>().chanceToHit = value;
+            break;
+
+            case TypeOfBulletUpgrade.EffectDamage:
+                foreach (var weapon in allWeapons) weapon.GetComponent<StacionaryWeapon>().effectDamage = (int)value;
+            break;
+
+            case TypeOfBulletUpgrade.EffectDuration:
+                foreach (var weapon in allWeapons) weapon.GetComponent<StacionaryWeapon>().effectDuration = value;
+            break;
+
+            case TypeOfBulletUpgrade.EffectDamageCooldown:
+                foreach (var weapon in allWeapons) weapon.GetComponent<StacionaryWeapon>().effectDamageCooldown = value;
+            break;
+        }
+
+    }
+
+    void UpdateAllWeaponsList()
+    {
+        allWeapons.Clear();
+
+        allWeapons.AddRange(pistols);
+        allWeapons.AddRange(submachineGuns);
+        allWeapons.AddRange(assaultRifles);
+        allWeapons.AddRange(precisionRifles);
+        allWeapons.AddRange(lightMachineGuns);
+    }
+
+    public void NewMechanic(GameObject MechanicObject)
+    {
         
-
-
     }
 }
