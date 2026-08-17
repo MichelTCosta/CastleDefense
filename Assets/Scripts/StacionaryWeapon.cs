@@ -3,8 +3,8 @@ using UnityEngine;
 public class StacionaryWeapon : MonoBehaviour
 {
     [Header("Stats")]
-    [SerializeField]private int damage;
-    [SerializeField]private float rateOfFire;
+    public int damage;
+    public float rateOfFire;
     private float nextFireTime;
 
 
