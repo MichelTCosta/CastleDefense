@@ -12,6 +12,7 @@ public class UpgradeData : ScriptableObject
 
     
     public string upgradeName;
+
     public UpgradeType typeOfTheUpgrade;
     public string UpgradeDescription;
 

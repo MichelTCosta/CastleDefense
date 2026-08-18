@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public enum BulletEffects{Poison, Bleed, Incendiary, Normal}
@@ -7,6 +8,7 @@ public class StacionaryWeapon : MonoBehaviour
     public int damage;
     public float rateOfFire;
     private float nextFireTime;
+    public ItemToUpgrade itemType;
 
     [Header("Bullet Effects Config")]
     public BulletEffects effectsOnBullet;
@@ -25,6 +27,19 @@ public class StacionaryWeapon : MonoBehaviour
     void Start()
     {
         waveSpawner = FindFirstObjectByType<EnemyWaveSpawner>();
+    }
+
+    /// <summary>
+    /// This function is called when the object becomes enabled and active.
+    /// </summary>
+    void OnEnable()
+    {
+        UpgradeManager.Instance.AddWeapon(itemType, gameObject);
+    }
+
+    void OnDisable()
+    {
+        UpgradeManager.Instance.RemoveWeapon(itemType, gameObject);
     }
 
     // Update is called once per frame

@@ -7,6 +7,8 @@ public class PlayerBase : MonoBehaviour
     public int nextLevelXP;
     public int actualXP;
 
+    public static event Action onLevelUp;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +43,7 @@ public class PlayerBase : MonoBehaviour
 
     private void LevelUp()
     {
+        onLevelUp?.Invoke();
         float newXP = nextLevelXP * levelUpXPMultiplier;
         nextLevelXP = (int)newXP;
         actualXP = 0;

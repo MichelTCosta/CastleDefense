@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class UpgradeManager : MonoBehaviour
 {
-
+    public static UpgradeManager Instance;
     public List<GameObject> allWeapons = new List<GameObject>();
     public List<GameObject> pistols = new List<GameObject>();
     public List<GameObject> submachineGuns = new List<GameObject>();
@@ -13,19 +13,60 @@ public class UpgradeManager : MonoBehaviour
     public List<GameObject> lightMachineGuns = new List<GameObject>();
     public ObjectiveHealth gateObjective;
 
-
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    /// <summary>
+    /// Awake is called when the script instance is being loaded.
+    /// </summary>
+    void Awake()
     {
+        if(Instance == null) Instance = this;
+        else Destroy(gameObject);
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void AddWeapon(ItemToUpgrade itemType, GameObject item)
     {
-        
+        switch (itemType)
+        {
+            case ItemToUpgrade.Pistol:
+                pistols.Add(item);
+            break;
+            case ItemToUpgrade.submachineGun:
+                submachineGuns.Add(item);
+            break;
+            case ItemToUpgrade.AssaultRifle:
+                assaultRifles.Add(item);
+            break;
+            case ItemToUpgrade.precisionRifle:
+                precisionRifles.Add(item);
+            break;
+            case ItemToUpgrade.lightMachineGun:
+                lightMachineGuns.Add(item);
+            break;
+        }
     }
+    public void RemoveWeapon(ItemToUpgrade itemType, GameObject item)
+    {
+        switch (itemType)
+        {
+            case ItemToUpgrade.Pistol:
+                pistols.Remove(item);
+            break;
+            case ItemToUpgrade.submachineGun:
+                submachineGuns.Remove(item);
+            break;
+            case ItemToUpgrade.AssaultRifle:
+                assaultRifles.Remove(item);
+            break;
+            case ItemToUpgrade.precisionRifle:
+                precisionRifles.Remove(item);
+            break;
+            case ItemToUpgrade.lightMachineGun:
+                lightMachineGuns.Remove(item);
+            break;
+        }
+    }
+
+
 
 
     public void StatBoost(ItemToUpgrade itemType,StatType typeOfUpgrade ,float value)
