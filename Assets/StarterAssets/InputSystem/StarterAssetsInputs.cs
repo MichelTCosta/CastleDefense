@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -7,6 +8,9 @@ namespace StarterAssets
 {
 	public class StarterAssetsInputs : MonoBehaviour
 	{
+
+
+
 		[Header("Character Input Values")]
 		public Vector2 move;
 		public Vector2 look;
@@ -19,6 +23,27 @@ namespace StarterAssets
 		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
+
+
+		void OnEnable()
+		{
+			UIUpgradeConfig.onUpgradeSelected += ToggleMouseInput;
+			PlayerBase.onLevelUp += ToggleMouseInput;
+		}
+		void OnDisable()
+		{
+			UIUpgradeConfig.onUpgradeSelected -= ToggleMouseInput;
+			PlayerBase.onLevelUp -= ToggleMouseInput;
+		}
+
+		void ToggleMouseInput()
+		{
+			cursorLocked = !cursorLocked;
+			cursorInputForLook = !cursorInputForLook;
+			SetCursorState(cursorLocked);
+		}
+
+		
 
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)

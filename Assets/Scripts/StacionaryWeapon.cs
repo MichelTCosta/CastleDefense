@@ -27,6 +27,7 @@ public class StacionaryWeapon : MonoBehaviour
     void Start()
     {
         waveSpawner = FindFirstObjectByType<EnemyWaveSpawner>();
+
     }
 
     /// <summary>

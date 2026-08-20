@@ -6,7 +6,7 @@ public class PlayerBase : MonoBehaviour
     [SerializeField]private float levelUpXPMultiplier;
     public int nextLevelXP;
     public int actualXP;
-
+    public int lvl;
     public static event Action onLevelUp;
 
 
@@ -34,7 +34,7 @@ public class PlayerBase : MonoBehaviour
         Debug.Log(Experience);
         actualXP += Experience;
 
-        if(actualXP == nextLevelXP)
+        if(actualXP >= nextLevelXP)
         {
             LevelUp();
         }
@@ -43,6 +43,7 @@ public class PlayerBase : MonoBehaviour
 
     private void LevelUp()
     {
+        lvl++;
         onLevelUp?.Invoke();
         float newXP = nextLevelXP * levelUpXPMultiplier;
         nextLevelXP = (int)newXP;

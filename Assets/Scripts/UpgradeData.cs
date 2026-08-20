@@ -3,8 +3,9 @@ using UnityEngine;
 
 
 public enum UpgradeType {NewMechanic, StatBoost}
-public enum ItemToUpgrade{Pistol, submachineGun, AssaultRifle, precisionRifle, lightMachineGun, Gates}
+public enum ItemToUpgrade{None, Pistol, submachineGun, AssaultRifle, precisionRifle, lightMachineGun, Gates}
 public enum StatType{health, damage, firerate}
+public enum TypeOfBulletUpgrade {ChanceToHit, EffectDamage, EffectDuration, EffectDamageCooldown}
 
 [CreateAssetMenu(fileName = "UpgradeName", menuName = "Upgrades/New Upgrade")]
 public class UpgradeData : ScriptableObject
@@ -19,6 +20,7 @@ public class UpgradeData : ScriptableObject
 
 
     [Header("Necessary For Upgrade")]
+
     [Tooltip("List of Upgrades already chosen to this new upgrade")]
     public List<UpgradeData> necessaryUpgrades;
 
@@ -34,6 +36,16 @@ public class UpgradeData : ScriptableObject
     [Header("Mechanic Config")]
 
     public GameObject mechanicObject;
+
+    [Header("BulletUpgrade")]
+
+    public ItemToUpgrade itemToUpgrade;
+    public TypeOfBulletUpgrade typeOfBulletUpgrade;
+
+    [Header("Upgrade Values")]
+
+    [Tooltip("Use Int for damage and FLOAT for duration, DamageCooldown and ChanceToHit")]
+    public float bulletValue;
 
 
 

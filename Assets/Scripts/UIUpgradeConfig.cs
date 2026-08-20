@@ -1,39 +1,47 @@
-using System;
-using Unity.VisualScripting;
+using TMPro;
 using UnityEngine;
+using System;
 
 public class UIUpgradeConfig : MonoBehaviour
 {
 
-    [Header("Only assign one data")]
+    public UpgradeData upgradeData;
+
+    public TMP_Text upgradeName;
+    public TMP_Text upgradeDescription;
+    public static event Action onUpgradeSelected;
+    [HideInInspector]public GameObject parentGameObject;
 
 
-    [SerializeField]private UpgradeData upgradeData;
-    [SerializeField]private BulletEffectUpgradeData bulletUpgradeData;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        upgradeName.text = upgradeData.upgradeName;
+        upgradeDescription.text = upgradeData.UpgradeDescription;
     }
 
-    // Update is called once per frame
-    void Update()
+    /// <summary>
+    /// This function is called when the behaviour becomes disabled or inactive.
+    /// </summary>
+    void OnDisable()
     {
-        
+        Destroy(gameObject);
     }
+
+
 
 
     public void ApplyUpgrade()
     {
         if(upgradeData != null)
         {
+            onUpgradeSelected?.Invoke();
+            Time.timeScale = 1f;
             UpgradeManager.Instance.StatBoost(upgradeData.itemType, upgradeData.statToUpgrade, upgradeData.value);
+            parentGameObject.SetActive(false);
         }
-        else
-        {
-            UpgradeManager.Instance.BulletUpgrade(bulletUpgradeData.typeOfBulletUpgrade, bulletUpgradeData.value);
-        }
+
     }
 
 

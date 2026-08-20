@@ -8,8 +8,13 @@ public class GameManager : MonoBehaviour
 
     
     public List<UpgradeData> upgradeDatas = new List<UpgradeData>();
-    public List<BulletEffectUpgradeData> bulletUpgradeData = new List<BulletEffectUpgradeData>(); //Possivelmente terei que refazer para ter so uma data de upgrade para balas 
-                                                                        // e normais ou terei que achar uma solução para escolher randomicamnete os upgrades para o jogador
+
+    public GameObject upgradeImgPrefab;
+
+    public Transform upgradeScreen;
+
+
+    private List<UpgradeData> randomUpgrades = new List<UpgradeData>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -31,6 +36,26 @@ public class GameManager : MonoBehaviour
 
     void PlayerLevelUp()
     {
-        
+        randomUpgrades.Clear();
+        upgradeScreen.gameObject.SetActive(true);
+        for (int i = 0; i < 3; i++)
+        {
+            
+            int ranNum = Random.Range(0, upgradeDatas.Count);
+
+            if (randomUpgrades.Contains(upgradeDatas[ranNum]))
+            {
+                i--;
+                continue;
+            }
+            
+            randomUpgrades.Add(upgradeDatas[ranNum]);
+
+            GameObject upgradeImg =  Instantiate(upgradeImgPrefab, upgradeScreen.position, upgradeImgPrefab.transform.rotation, upgradeScreen);
+            upgradeImg.GetComponent<UIUpgradeConfig>().upgradeData = upgradeDatas[ranNum];
+            upgradeImg.GetComponent<UIUpgradeConfig>().parentGameObject = upgradeScreen.gameObject;
+
+        }
+        Time.timeScale = 0f;
     }
 }
