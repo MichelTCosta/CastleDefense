@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1875ac92dca919f408d44db8f6fc2fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseStats
-  health: 5
+  health: 10
   waveSpawner: {fileID: 0}
   enemyXPDrop: 2
 --- !u!1 &20864254968843412

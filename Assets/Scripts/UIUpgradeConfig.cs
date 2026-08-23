@@ -19,6 +19,8 @@ public class UIUpgradeConfig : MonoBehaviour
     {
         upgradeName.text = upgradeData.upgradeName;
         upgradeDescription.text = upgradeData.UpgradeDescription;
+
+
     }
 
     /// <summary>
@@ -32,16 +34,46 @@ public class UIUpgradeConfig : MonoBehaviour
 
 
 
-    public void ApplyUpgrade()
+    public void ApplyUpgrade( )
     {
         if(upgradeData != null)
         {
-            onUpgradeSelected?.Invoke();
-            Time.timeScale = 1f;
-            UpgradeManager.Instance.StatBoost(upgradeData.itemType, upgradeData.statToUpgrade, upgradeData.value);
-            parentGameObject.SetActive(false);
+            if(upgradeData.typeOfTheUpgrade == UpgradeType.BulletBoost)
+            {
+                onUpgradeSelected?.Invoke();
+                Time.timeScale = 1f;
+                UpgradeManager.Instance.BulletUpgrade(upgradeData.typeOfBulletUpgrade,upgradeData.bulletEffectToAdd ,upgradeData.bulletValue);
+                DeleteOneTimeUpgrade();
+                parentGameObject.SetActive(false);
+            }
+            if(upgradeData.typeOfTheUpgrade == UpgradeType.StatBoost)
+            {
+                onUpgradeSelected?.Invoke();
+                Time.timeScale = 1f;
+                UpgradeManager.Instance.StatBoost(upgradeData.itemType, upgradeData.statToUpgrade, upgradeData.value);
+                DeleteOneTimeUpgrade();
+                parentGameObject.SetActive(false);
+                
+            }
+            if(upgradeData.typeOfTheUpgrade == UpgradeType.NewMechanic)
+            {
+                onUpgradeSelected?.Invoke();
+                Time.timeScale = 1f;
+                UpgradeManager.Instance.NewMechanic(upgradeData.mechanicObject);
+                DeleteOneTimeUpgrade();
+                parentGameObject.SetActive(false);
+            }
         }
 
+    }
+
+    private void DeleteOneTimeUpgrade()
+    {
+        if (upgradeData.oneTimeUpgrade)
+        {
+            GameManager.Instance.RemoveUpgradeFromList(upgradeData);
+
+        }
     }
 
 

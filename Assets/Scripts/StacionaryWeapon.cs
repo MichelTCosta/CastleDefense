@@ -1,7 +1,14 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
-public enum BulletEffects{Poison, Bleed, Incendiary, Normal}
+[System.Flags]
+public enum BulletEffects{
+    Normal = 0,
+    Poison = 1 << 0,
+    Bleed = 1 << 1, 
+    Incendiary = 1 << 2
+    
+    }
 public class StacionaryWeapon : MonoBehaviour
 {
     [Header("Stats")]
@@ -12,10 +19,10 @@ public class StacionaryWeapon : MonoBehaviour
 
     [Header("Bullet Effects Config")]
     public BulletEffects effectsOnBullet;
-    public float chanceToHit;
-    public int effectDamage;
-    public float effectDuration;
-    public float effectDamageCooldown;
+    public float chanceToHit = 5;
+    public int effectDamage = 2;
+    public float effectDuration = 2;
+    public float effectDamageCooldown = 4;
 
 
     [Header("References")]
@@ -71,6 +78,11 @@ public class StacionaryWeapon : MonoBehaviour
         EnemyBaseStats enemy = target.GetComponent<EnemyBaseStats>();
         enemy.TakeDamage(damage);
         enemy.ApplyEfffects(effectsOnBullet,chanceToHit, effectDamage, effectDuration, effectDamageCooldown);
+    }
+
+    public void EnableBulletEffect(BulletEffects effectToEnable)
+    {
+        effectsOnBullet |= effectToEnable;
     }
 
 }

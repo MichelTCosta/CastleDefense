@@ -10,16 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ecf96da16da1948a1264f3d070c5e4, type: 3}
-  m_Name: Test1 4
+  m_Name: ShieldUpgrade
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: MORE DAMAGE 5 - Precision Rifle
-  typeOfTheUpgrade: 1
-  UpgradeDescription: Aumenta o dano basico das armas
+  upgradeName: Shield Upgrade
+  typeOfTheUpgrade: 0
+  UpgradeDescription: Now the gates has a shield
   necessaryUpgrades: []
-  statToUpgrade: 1
-  itemType: 4
-  value: 2
-  mechanicObject: {fileID: 0}
-  itemToUpgrade: 0
+  statToUpgrade: 0
+  itemType: 0
+  value: 0
+  mechanicObject: {fileID: 7978424710888290109, guid: 0771f85a28d195346a1258b19217af76, type: 3}
   typeOfBulletUpgrade: 0
   bulletValue: 0

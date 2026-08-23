@@ -50,10 +50,10 @@ MonoBehaviour:
   rateOfFire: 2
   itemType: 4
   effectsOnBullet: 0
-  chanceToHit: 0
-  effectDamage: 0
-  effectDuration: 0
-  effectDamageCooldown: 0
+  chanceToHit: 5
+  effectDamage: 2
+  effectDuration: 5
+  effectDamageCooldown: 2
   target: {fileID: 0}
   weaponHolder: {fileID: 5922581911266353538}
 --- !u!1 &6970706055092720179

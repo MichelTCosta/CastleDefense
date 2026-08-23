@@ -13,6 +13,9 @@ public class UpgradeManager : MonoBehaviour
     public List<GameObject> lightMachineGuns = new List<GameObject>();
     public ObjectiveHealth gateObjective;
 
+
+    public Transform spawnedMechanics;
+
     /// <summary>
     /// Awake is called when the script instance is being loaded.
     /// </summary>
@@ -118,7 +121,7 @@ public class UpgradeManager : MonoBehaviour
     }
 
 
-    public void BulletUpgrade(TypeOfBulletUpgrade typeOfBullet, float value)
+    public void BulletUpgrade(TypeOfBulletUpgrade typeOfBullet, BulletEffects bulletEffects ,float value)
     {
         UpdateAllWeaponsList();
 
@@ -139,6 +142,10 @@ public class UpgradeManager : MonoBehaviour
             case TypeOfBulletUpgrade.EffectDamageCooldown:
                 foreach (var weapon in allWeapons) weapon.GetComponent<StacionaryWeapon>().effectDamageCooldown = value;
             break;
+            case TypeOfBulletUpgrade.ApplyEffect:
+                foreach (var weapon in allWeapons) weapon.GetComponent<StacionaryWeapon>().EnableBulletEffect(bulletEffects);
+            break;
+
         }
 
     }
@@ -156,6 +163,6 @@ public class UpgradeManager : MonoBehaviour
 
     public void NewMechanic(GameObject MechanicObject)
     {
-        
+        Instantiate(MechanicObject, spawnedMechanics);
     }
 }

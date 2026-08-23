@@ -58,4 +58,10 @@ public class GameManager : MonoBehaviour
         }
         Time.timeScale = 0f;
     }
+
+    public void RemoveUpgradeFromList(UpgradeData upgrade)
+    {
+        upgradeDatas.Remove(upgrade);
+        
+    }
 }

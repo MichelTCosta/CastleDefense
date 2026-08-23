@@ -7,7 +7,12 @@ public class ObjectiveHealth : MonoBehaviour, IDamageable
     public int maxHealth;
     public int health;
     public float regenTimer = 30f;
-    private float regenCounter;
+
+
+    [Header("Upgrades")]
+
+    public bool shieldActive;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,31 +23,35 @@ public class ObjectiveHealth : MonoBehaviour, IDamageable
     // Update is called once per frame
     void Update()
     {
-        PassiveRegen();
+
     }
 
     public void TakeDamage(int damage)
     {
-        health -= damage;
-        Debug.Log("Taken Damage, Actual Health: " + health);
-        if(health <= 0)
+        if(ObjectiveShield.Instance != null && ObjectiveShield.Instance.health > 0)
         {
-            ObjectiveDestroyed();
+            ObjectiveShield.Instance.TakeDamage(damage);
+
         }
+        if(ObjectiveShield.Instance == null || ObjectiveShield.Instance.shieldBroken)
+        {
+            health -= damage;
+            Debug.Log("Taken Damage, Actual Health: " + health);
+
+            if(health <= 0) ObjectiveDestroyed();
+        } 
+
+        
     }
 
-    public void PassiveRegen()
+    public void HealDamage(int heal)
     {
-        if(regenCounter > 0)
-        {
-            regenCounter -= Time.deltaTime;
-            if(regenCounter <= 0)
-            {
-                health += 1;
-                regenCounter = regenTimer;
-            }
-        }
+        health += heal;
+
+        if(health > maxHealth) health = maxHealth;
     }
+
+
 
     private void ObjectiveDestroyed()
     {

@@ -28,7 +28,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
     {
         health -= damage;
 
-        Debug.Log("Taken Damage, Actual Health: " + health);
+
         if(health <= 0)
         {
             Death();
@@ -50,20 +50,24 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
 
         if(randChance <= chanceToHit)
         {
-            switch (bulletEffect)
+
+            if(bulletEffect.HasFlag(BulletEffects.Poison))
             {
-                case BulletEffects.Poison:
-                    if(poisonCoroutine != null) StartCoroutine(PoisonEffect(EffectDamage, EffectDuration, effectDamageCooldown));
-                break;
-
-                case BulletEffects.Bleed:
-                    if(bleedCoroutine != null) StartCoroutine(BleedEffect(EffectDamage, EffectDuration, effectDamageCooldown));
-                break;
-
-                case BulletEffects.Incendiary:
-                    if(onFireCoroutine != null) StartCoroutine(OnFireEffect(EffectDamage, EffectDuration, effectDamageCooldown));
-                break;
+                    if(poisonCoroutine == null) StartCoroutine(PoisonEffect(EffectDamage, EffectDuration, effectDamageCooldown));
+                    Debug.Log("Poisoned");
             }
+            if(bulletEffect.HasFlag(BulletEffects.Bleed))
+            {
+                    if(bleedCoroutine == null) StartCoroutine(BleedEffect(EffectDamage, EffectDuration, effectDamageCooldown));
+                    Debug.Log("Bleeding");
+            }
+            if(bulletEffect.HasFlag(BulletEffects.Incendiary))
+            {
+                    if(onFireCoroutine == null) StartCoroutine(OnFireEffect(EffectDamage, EffectDuration, effectDamageCooldown));
+                    Debug.Log("OnFire");
+            }
+
+
         }
     }
 
@@ -75,7 +79,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
         {
             health -= damage;
 
-
+            Debug.Log("Poison Damage " + damage);
             yield return new WaitForSeconds(DamageCooldown);
 
             effectTimeCounter += 1f;
@@ -93,7 +97,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
         {
             health -= damage;
 
-
+        Debug.Log("Bleed Damage " + damage);
             yield return new WaitForSeconds(DamageCooldown);
 
             effectTimeCounter += 1f;
@@ -110,7 +114,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
         {
             health -= damage;
 
-
+            Debug.Log("Fire Damage " + damage);
             yield return new WaitForSeconds(DamageCooldown);
 
             effectTimeCounter += 1f;
