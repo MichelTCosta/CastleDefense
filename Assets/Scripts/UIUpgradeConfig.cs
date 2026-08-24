@@ -38,31 +38,23 @@ public class UIUpgradeConfig : MonoBehaviour
     {
         if(upgradeData != null)
         {
-            if(upgradeData.typeOfTheUpgrade == UpgradeType.BulletBoost)
-            {
-                onUpgradeSelected?.Invoke();
-                Time.timeScale = 1f;
+
+            if(upgradeData.typeOfTheUpgrade == UpgradeType.BulletBoost) 
                 UpgradeManager.Instance.BulletUpgrade(upgradeData.typeOfBulletUpgrade,upgradeData.bulletEffectToAdd ,upgradeData.bulletValue);
-                DeleteOneTimeUpgrade();
-                parentGameObject.SetActive(false);
-            }
-            if(upgradeData.typeOfTheUpgrade == UpgradeType.StatBoost)
-            {
-                onUpgradeSelected?.Invoke();
-                Time.timeScale = 1f;
+
+            if(upgradeData.typeOfTheUpgrade == UpgradeType.StatBoost) 
                 UpgradeManager.Instance.StatBoost(upgradeData.itemType, upgradeData.statToUpgrade, upgradeData.value);
-                DeleteOneTimeUpgrade();
-                parentGameObject.SetActive(false);
-                
-            }
+  
             if(upgradeData.typeOfTheUpgrade == UpgradeType.NewMechanic)
-            {
-                onUpgradeSelected?.Invoke();
-                Time.timeScale = 1f;
                 UpgradeManager.Instance.NewMechanic(upgradeData.mechanicObject);
-                DeleteOneTimeUpgrade();
-                parentGameObject.SetActive(false);
-            }
+
+            onUpgradeSelected?.Invoke();
+            Time.timeScale = 1f;
+            DeleteOneTimeUpgrade();
+            SaveChosenUpgrade();
+            parentGameObject.SetActive(false);
+
+
         }
 
     }
@@ -74,6 +66,11 @@ public class UIUpgradeConfig : MonoBehaviour
             GameManager.Instance.RemoveUpgradeFromList(upgradeData);
 
         }
+    }
+
+    private void SaveChosenUpgrade()
+    {
+        GameManager.Instance.SaveChosenUgprades(upgradeData);
     }
 
 

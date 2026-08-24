@@ -2426,9 +2426,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   upgradeDatas:
-  - {fileID: 11400000, guid: ec98f13fc9f14ca46a0609ce7569fff0, type: 2}
-  - {fileID: 11400000, guid: bdf162dd43b47344395ac19b887f123a, type: 2}
-  - {fileID: 11400000, guid: 5b9d9b3a80a463f469f0a8dd1b0fe88d, type: 2}
+  - {fileID: 11400000, guid: 2ec70feabd34ed14f816c920853a568e, type: 2}
+  - {fileID: 11400000, guid: 14072d08e7b77244992d137cbc322f63, type: 2}
+  - {fileID: 11400000, guid: d347b5536821dca42850353345facfd5, type: 2}
+  - {fileID: 11400000, guid: ff2b3f7fbb8fe6c47b1e58c919099bea, type: 2}
+  - {fileID: 11400000, guid: 55024271b7d189f489558fbe22119946, type: 2}
   upgradeImgPrefab: {fileID: 7643831371893492471, guid: fd013731232aa7c44a2fbfce91f15e15, type: 3}
   upgradeScreen: {fileID: 950810556}
 --- !u!4 &1031497037

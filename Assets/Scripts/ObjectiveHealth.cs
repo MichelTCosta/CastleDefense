@@ -26,8 +26,11 @@ public class ObjectiveHealth : MonoBehaviour, IDamageable
 
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Transform attacker)
     {
+        if(SpikesOnObjective.Instance != null) SpikesOnObjective.Instance.ReturnDamage(attacker.GetComponent<EnemyBaseStats>());
+
+        
         if(ObjectiveShield.Instance != null && ObjectiveShield.Instance.health > 0)
         {
             ObjectiveShield.Instance.TakeDamage(damage);

@@ -36,7 +36,7 @@ public class EnemyObjectiveAttack : MonoBehaviour
     private void DamageObjective()
     {
         if(inAttackRange == false) return;
-        gateObjective.GetComponent<ObjectiveHealth>().TakeDamage(damage);
+        gateObjective.GetComponent<ObjectiveHealth>().TakeDamage(damage, transform);
         
     }
 

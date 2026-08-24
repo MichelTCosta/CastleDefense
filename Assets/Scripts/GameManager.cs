@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 
     
     public List<UpgradeData> upgradeDatas = new List<UpgradeData>();
+    public List<UpgradeData> chosenUpgrades = new List<UpgradeData>();
 
     public GameObject upgradeImgPrefab;
 
@@ -61,7 +62,12 @@ public class GameManager : MonoBehaviour
 
     public void RemoveUpgradeFromList(UpgradeData upgrade)
     {
+
         upgradeDatas.Remove(upgrade);
         
+    }
+    public void SaveChosenUgprades(UpgradeData upgrade)
+    {
+        chosenUpgrades.Add(upgrade);
     }
 }

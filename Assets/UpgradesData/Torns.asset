@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ecf96da16da1948a1264f3d070c5e4, type: 3}
-  m_Name: BulletVenom
+  m_Name: Torns
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
   oneTimeUpgrade: 1
-  upgradeName: Bullet now has a chance to give poison
-  typeOfTheUpgrade: 2
-  UpgradeDescription: 
+  upgradeName: Torns
+  typeOfTheUpgrade: 0
+  UpgradeDescription: Attacker now take damage back when hitting the objective
   necessaryUpgrades: []
   statToUpgrade: 0
   itemType: 0
   value: 0
-  mechanicObject: {fileID: 0}
-  typeOfBulletUpgrade: 4
+  mechanicObject: {fileID: 5189193729909000567, guid: 8a5ab5be04a49354cb605ab2ff4d996c, type: 3}
+  typeOfBulletUpgrade: 0
   bulletValue: 0
-  bulletEffectToAdd: 1
+  bulletEffectToAdd: 0

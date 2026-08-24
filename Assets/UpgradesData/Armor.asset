@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f5ecf96da16da1948a1264f3d070c5e4, type: 3}
-  m_Name: ShieldUpgrade
+  m_Name: Armor
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
-  upgradeName: Shield Upgrade
+  oneTimeUpgrade: 1
+  upgradeName: Shield
   typeOfTheUpgrade: 0
-  UpgradeDescription: Now the gates has a shield
+  UpgradeDescription: The gates now have a shield that protect from damage
   necessaryUpgrades: []
   statToUpgrade: 0
   itemType: 0
@@ -22,3 +23,4 @@ MonoBehaviour:
   mechanicObject: {fileID: 7978424710888290109, guid: 0771f85a28d195346a1258b19217af76, type: 3}
   typeOfBulletUpgrade: 0
   bulletValue: 0
+  bulletEffectToAdd: 0

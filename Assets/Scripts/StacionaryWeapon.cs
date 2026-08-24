@@ -30,16 +30,12 @@ public class StacionaryWeapon : MonoBehaviour
     [SerializeField]private Transform weaponHolder;
     private EnemyWaveSpawner waveSpawner;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         waveSpawner = FindFirstObjectByType<EnemyWaveSpawner>();
 
     }
 
-    /// <summary>
-    /// This function is called when the object becomes enabled and active.
-    /// </summary>
     void OnEnable()
     {
         UpgradeManager.Instance.AddWeapon(itemType, gameObject);
@@ -76,7 +72,7 @@ public class StacionaryWeapon : MonoBehaviour
     void Shoot()
     {
         EnemyBaseStats enemy = target.GetComponent<EnemyBaseStats>();
-        enemy.TakeDamage(damage);
+        enemy.TakeDamage(damage, transform);
         enemy.ApplyEfffects(effectsOnBullet,chanceToHit, effectDamage, effectDuration, effectDamageCooldown);
     }
 

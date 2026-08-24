@@ -24,7 +24,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
         
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, Transform attacker)
     {
         health -= damage;
 
