@@ -7,7 +7,11 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
 
     public EnemyWaveSpawner waveSpawner;
     public int enemyXPDrop;
+    public int monsterDropMoney;
+
     public static event Action<int> OnEnemyKilled;
+    public static event Action<int> OnMonsterDropMoney;
+
 
     private Coroutine poisonCoroutine;
     private Coroutine bleedCoroutine;
@@ -15,7 +19,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        monsterDropMoney =  UnityEngine.Random.Range(monsterDropMoney, monsterDropMoney + 10);
     }
 
     // Update is called once per frame
@@ -39,6 +43,7 @@ public class EnemyBaseStats : MonoBehaviour, IDamageable
     {
         waveSpawner.RemoveFromList(transform);
         OnEnemyKilled?.Invoke(enemyXPDrop);
+        OnMonsterDropMoney?.Invoke(monsterDropMoney);
         Destroy(this.gameObject);
     }
 

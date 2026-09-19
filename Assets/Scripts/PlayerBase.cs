@@ -8,6 +8,8 @@ public class PlayerBase : MonoBehaviour
     public int actualXP;
     public int lvl;
     public static event Action onLevelUp;
+    public int playerMoney;
+
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,22 +24,40 @@ public class PlayerBase : MonoBehaviour
         
     }
 
-    void OnEnable() => EnemyBaseStats.OnEnemyKilled += GainXP;
-
-    void OnDisable() => EnemyBaseStats.OnEnemyKilled -= GainXP;
-
-
-
-
-    public void GainXP(int Experience)
+    void OnEnable()
     {
-        Debug.Log(Experience);
+        EnemyBaseStats.OnEnemyKilled += EnemyDeathRewards;
+        EnemyBaseStats.OnMonsterDropMoney += AddMoney;
+    }
+
+    void OnDisable()
+    {
+        EnemyBaseStats.OnEnemyKilled -= EnemyDeathRewards;
+        EnemyBaseStats.OnMonsterDropMoney -= AddMoney;
+    } 
+
+
+
+
+    public void EnemyDeathRewards(int Experience)
+    {
+
         actualXP += Experience;
 
         if(actualXP >= nextLevelXP)
         {
             LevelUp();
         }
+    }
+
+    public void AddMoney(int value)
+    {
+        playerMoney += value;
+    }
+
+    public void RemoveMoney(int value)
+    {
+        playerMoney -= value;
     }
 
 

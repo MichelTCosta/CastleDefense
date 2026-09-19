@@ -113,6 +113,7 @@ MonoBehaviour:
   health: 10
   waveSpawner: {fileID: 0}
   enemyXPDrop: 2
+  monsterDropMoney: 5
 --- !u!1 &20864254968843412
 GameObject:
   m_ObjectHideFlags: 0
