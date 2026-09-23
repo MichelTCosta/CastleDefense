@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerBase : MonoBehaviour
 {
@@ -10,13 +11,20 @@ public class PlayerBase : MonoBehaviour
     public static event Action onLevelUp;
     public int playerMoney;
 
+    [Header("Raycast settings")]
+    [SerializeField]private float rayDistance;
+    [SerializeField]private LayerMask shopItemLayer;
 
+
+    InputSystem_Actions inputActions;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
+        inputActions = new InputSystem_Actions();
+
     }
+    
 
     // Update is called once per frame
     void Update()
@@ -28,13 +36,31 @@ public class PlayerBase : MonoBehaviour
     {
         EnemyBaseStats.OnEnemyKilled += EnemyDeathRewards;
         EnemyBaseStats.OnMonsterDropMoney += AddMoney;
+        inputActions.Player.Interact.started += BuyShopItem;
+        inputActions.Player.Enable();
     }
 
     void OnDisable()
     {
         EnemyBaseStats.OnEnemyKilled -= EnemyDeathRewards;
         EnemyBaseStats.OnMonsterDropMoney -= AddMoney;
+        inputActions.Player.Interact.started -= BuyShopItem;
+        inputActions.Player.Disable();
     } 
+
+    void BuyShopItem(InputAction.CallbackContext ctx)
+    {
+        RaycastHit hit;
+
+        if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, rayDistance, shopItemLayer))
+        {
+            Debug.Log("Shop Item Detected");
+            WeaponStoreStats shopWeapon = hit.collider.GetComponent<WeaponStoreStats>();
+            if(playerMoney < shopWeapon.itemPrice) return; //Colocar um som para que o jogador saiba que nao tem dinheiro o suficiente
+            shopWeapon.ItemBought();
+            playerMoney -= shopWeapon.itemPrice;
+        }
+    }
 
 
 
@@ -70,4 +96,6 @@ public class PlayerBase : MonoBehaviour
         actualXP = 0;
         
     }
+
+
 }

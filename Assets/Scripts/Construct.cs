@@ -1,7 +1,6 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 public class Construct : MonoBehaviour
 {
     [SerializeField] private LayerMask constructLayer;
@@ -41,7 +40,7 @@ public class Construct : MonoBehaviour
     {
         if(selectedConstruction == null) return;
         RaycastHit hit;
-        if(Physics.Raycast(transform.position, Vector3.forward, out hit, rayDistance, constructLayer))
+        if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, rayDistance, constructLayer))
         {
             hit.collider.GetComponent<SpawnConstruction>().PlaceConstruction(selectedConstruction);
         }
