@@ -233,12 +233,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23a0b8289c12d0d4d9bd093e4a6701c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponStoreStats
+  turretPrefab: {fileID: 1574342990796338077, guid: 47e58929fa85beb49bbe8d6ecf1948e1, type: 3}
   itemName: Flintlock Pistol Turret
   itemPrice: 1
   itemDamage: 1
   fireRate: 1
   rarity: 0
-  canvasObject: {fileID: 0}
+  canvasObject: {fileID: 376381139506391890}
   itemNameText: {fileID: 3402169267006230832}
   itemDamageText: {fileID: 2952908879564037263}
   firerateText: {fileID: 2473451398937336230}

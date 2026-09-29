@@ -24,15 +24,20 @@ public class StacionaryWeapon : MonoBehaviour
     public float effectDuration = 2;
     public float effectDamageCooldown = 4;
 
+    [Header("Effects")]
+    [SerializeField] private AudioClip gunSound;
+
 
     [Header("References")]
     public Transform target;
     [SerializeField]private Transform weaponHolder;
     private EnemyWaveSpawner waveSpawner;
+    private AudioSource audioSource;
 
     void Start()
     {
         waveSpawner = FindFirstObjectByType<EnemyWaveSpawner>();
+        audioSource = GetComponent<AudioSource>();
 
     }
 
@@ -71,6 +76,8 @@ public class StacionaryWeapon : MonoBehaviour
 
     void Shoot()
     {
+        audioSource.pitch = Random.Range(0.8f, 1.1f);
+        audioSource.PlayOneShot(gunSound);
         EnemyBaseStats enemy = target.GetComponent<EnemyBaseStats>();
         enemy.TakeDamage(damage, transform);
         enemy.ApplyEfffects(effectsOnBullet,chanceToHit, effectDamage, effectDuration, effectDamageCooldown);

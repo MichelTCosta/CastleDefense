@@ -8,6 +8,9 @@ public class PlayerBase : MonoBehaviour
     public int nextLevelXP;
     public int actualXP;
     public int lvl;
+
+
+    public static event Action<GameObject> OnWeaponBought;
     public static event Action onLevelUp;
     public int playerMoney;
 
@@ -58,7 +61,9 @@ public class PlayerBase : MonoBehaviour
             WeaponStoreStats shopWeapon = hit.collider.GetComponent<WeaponStoreStats>();
             if(playerMoney < shopWeapon.itemPrice) return; //Colocar um som para que o jogador saiba que nao tem dinheiro o suficiente
             shopWeapon.ItemBought();
+            OnWeaponBought?.Invoke(shopWeapon.turretPrefab);
             playerMoney -= shopWeapon.itemPrice;
+
         }
     }
 

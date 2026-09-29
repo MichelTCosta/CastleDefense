@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class WeaponStoreStats : MonoBehaviour
 {
+    public GameObject turretPrefab;
     public string itemName;
     public int itemPrice;
     public int itemDamage;

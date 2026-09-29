@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
+using System;
 public class Construct : MonoBehaviour
 {
     [SerializeField] private LayerMask constructLayer;
@@ -9,6 +9,8 @@ public class Construct : MonoBehaviour
     [SerializeField] private GameObject selectedConstruction;
 
     InputSystem_Actions inputActions;
+
+    public static event Action<GameObject> OnWeaponPlaced;
 
 
 
@@ -43,6 +45,7 @@ public class Construct : MonoBehaviour
         if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, rayDistance, constructLayer))
         {
             hit.collider.GetComponent<SpawnConstruction>().PlaceConstruction(selectedConstruction);
+            OnWeaponPlaced?.Invoke(selectedConstruction);
         }
     }
 
