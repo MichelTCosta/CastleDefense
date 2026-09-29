@@ -2596,6 +2596,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnConstruction
   spawnPosition: {fileID: 729706069}
+  hasConstruction: 0
 --- !u!4 &975558000 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 250500066863783959, guid: 31bec6d95c8182646bfa372e53555414, type: 3}
@@ -4212,7 +4213,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   rayDistance: 5
-  selectedConstruction: {fileID: 7345346215335353393, guid: c421653eeb27daf449685af7107e0473, type: 3}
+  selectedConstruction: {fileID: 1925856917181167447, guid: 134998a8479567c4db410352d323d5e9, type: 3}
 --- !u!1001 &1785497305
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4572,6 +4573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnConstruction
   spawnPosition: {fileID: 28618769}
+  hasConstruction: 0
 --- !u!4 &2001706746 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 250500066863783959, guid: 31bec6d95c8182646bfa372e53555414, type: 3}

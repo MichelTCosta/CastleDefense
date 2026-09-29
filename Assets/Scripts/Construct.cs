@@ -44,6 +44,7 @@ public class Construct : MonoBehaviour
         RaycastHit hit;
         if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, rayDistance, constructLayer))
         {
+            if(hit.collider.GetComponent<SpawnConstruction>().hasConstruction) return;
             hit.collider.GetComponent<SpawnConstruction>().PlaceConstruction(selectedConstruction);
             OnWeaponPlaced?.Invoke(selectedConstruction);
         }
