@@ -120,8 +120,8 @@ public class StacionaryWeapon : MonoBehaviour
     {
         audioSource.pitch = Random.Range(0.8f, 1.1f);
         audioSource.PlayOneShot(gunSound);
-        GameObject gunVfx = Instantiate(gunFlare, barrelEnd.position, barrelEnd.transform.rotation);
-        Destroy(gunVfx, .15f);
+        GameObject gunVfx = Instantiate(gunFlare, barrelEnd.position, barrelEnd.transform.rotation, barrelEnd);
+        Destroy(gunVfx, .12f);
         
         EnemyBaseStats enemy = target.GetComponent<EnemyBaseStats>();
         enemy.TakeDamage(damage, transform);

@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 5237153324878450878}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.21879554, z: 2.1640015}
+  m_LocalPosition: {x: 0, y: 0.21879554, z: 2.226}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212,9 +212,9 @@ MonoBehaviour:
   gunFlare: {fileID: 100006, guid: c888f0c922d622147bbdbe2ca794142b, type: 3}
   barrelEnd: {fileID: 4843855557206319892}
   recoilDelay: 0.1
-  recoilAngle: 15
-  recoilSnapTime: 0.04
-  recoilReturnTime: 0.25
+  recoilForce: 5
+  maxRecoilAngle: 25
+  recoverySpeed: 10
   target: {fileID: 0}
   weaponHolder: {fileID: 2703888909193101801}
 --- !u!82 &7902749464565298034

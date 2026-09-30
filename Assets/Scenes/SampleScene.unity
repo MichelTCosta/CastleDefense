@@ -931,7 +931,7 @@ Transform:
   m_GameObject: {fileID: 393220841}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.4, y: -0.00001, z: 121}
+  m_LocalPosition: {x: -13.4, y: 4.89, z: 121}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2787,10 +2787,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   upgradeDatas:
   - {fileID: 11400000, guid: 2ec70feabd34ed14f816c920853a568e, type: 2}
-  - {fileID: 11400000, guid: 14072d08e7b77244992d137cbc322f63, type: 2}
+  - {fileID: 11400000, guid: 55024271b7d189f489558fbe22119946, type: 2}
   - {fileID: 11400000, guid: d347b5536821dca42850353345facfd5, type: 2}
   - {fileID: 11400000, guid: ff2b3f7fbb8fe6c47b1e58c919099bea, type: 2}
-  - {fileID: 11400000, guid: 55024271b7d189f489558fbe22119946, type: 2}
+  - {fileID: 11400000, guid: 14072d08e7b77244992d137cbc322f63, type: 2}
   chosenUpgrades: []
   upgradeImgPrefab: {fileID: 7643831371893492471, guid: fd013731232aa7c44a2fbfce91f15e15, type: 3}
   upgradeScreen: {fileID: 950810556}
@@ -2954,7 +2954,7 @@ Transform:
   m_GameObject: {fileID: 1052348286}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 26.3, y: -0.00001, z: 121}
+  m_LocalPosition: {x: 26.3, y: 10.17, z: 121}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4213,7 +4213,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   rayDistance: 5
-  selectedConstruction: {fileID: 1925856917181167447, guid: 134998a8479567c4db410352d323d5e9, type: 3}
+  selectedConstruction: {fileID: 4330445044153124264, guid: cb82a4389cbcd75409dc153750100778, type: 3}
 --- !u!1001 &1785497305
 PrefabInstance:
   m_ObjectHideFlags: 0

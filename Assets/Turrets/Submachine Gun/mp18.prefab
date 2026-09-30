@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 5651148353599978145}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.1734, z: 1.259}
+  m_LocalPosition: {x: 0, y: 0.1734, z: 1.278}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -115,7 +115,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StacionaryWeapon
   damage: 1
-  rateOfFire: 2
+  rateOfFire: 0.1
   itemType: 2
   effectsOnBullet: 0
   chanceToHit: 5
@@ -128,7 +128,7 @@ MonoBehaviour:
   recoilDelay: 0.1
   recoilForce: 1
   maxRecoilAngle: 5
-  recoverySpeed: 1
+  recoverySpeed: 120
   target: {fileID: 0}
   weaponHolder: {fileID: 8966975849951205488}
 --- !u!82 &3145888806890105678
