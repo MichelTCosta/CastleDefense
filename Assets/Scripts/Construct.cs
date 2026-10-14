@@ -10,7 +10,7 @@ public class Construct : MonoBehaviour
 
     InputSystem_Actions inputActions;
 
-    public static event Action<GameObject> OnWeaponPlaced;
+    public static event Action OnWeaponPlaced;
 
 
 
@@ -46,7 +46,8 @@ public class Construct : MonoBehaviour
         {
             if(hit.collider.GetComponent<SpawnConstruction>().hasConstruction) return;
             hit.collider.GetComponent<SpawnConstruction>().PlaceConstruction(selectedConstruction);
-            OnWeaponPlaced?.Invoke(selectedConstruction);
+            OnWeaponPlaced?.Invoke();
+            Destroy(this.gameObject);
         }
     }
 

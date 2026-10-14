@@ -32,13 +32,16 @@ public class PickUpItem : MonoBehaviour
         inputActions.Player.Enable();
         inputActions.Player.Interact.started += RaycastPickup;
         inputActions.Player.Drop.performed += DropItem;
+        Construct.OnWeaponPlaced += PlacedSentry;
     }
 
     void OnDisable()
     {
+        
         inputActions.Player.Disable();
         inputActions.Player.Interact.started -= RaycastPickup;
         inputActions.Player.Drop.performed -= DropItem;
+        Construct.OnWeaponPlaced -= PlacedSentry;
     }
 
     // Update is called once per frame
@@ -56,6 +59,7 @@ public class PickUpItem : MonoBehaviour
         boxCollider.enabled = false;
 
         item.SetParent(itemContainer);
+        item.GetComponent<Construct>().enabled = true;
         item.localPosition = Vector3.zero;
         item.localRotation = Quaternion.Euler(Vector3.zero);
 
@@ -73,14 +77,27 @@ public class PickUpItem : MonoBehaviour
         boxCollider.enabled = true;
 
         item.SetParent(null);
+        item.localRotation = Quaternion.Euler(new Vector3(0, Camera.main.transform.localRotation.y , 0));
+        item.GetComponent<Construct>().enabled = false;
         rb.AddForce(Camera.main.transform.forward * dropForwardForce, ForceMode.Impulse);
         rb.AddForce(Camera.main.transform.up * dropUpwardForce, ForceMode.Impulse);
 
+
+
         rb = null;
         boxCollider = null;
+        item = null;
     }
 
+    public void PlacedSentry()
+    {
+        isEquipped = false;
+        slotEmpty = true;
 
+        rb = null;
+        boxCollider = null;
+        item = null;
+    }
     public void RaycastPickup(InputAction.CallbackContext ctx)
     {
         RaycastHit hit;
@@ -89,6 +106,7 @@ public class PickUpItem : MonoBehaviour
             if(slotEmpty == false) return;
 
             OnEquip(hit.collider.transform, hit.collider.GetComponent<Rigidbody>(), hit.collider.GetComponent<BoxCollider>());
+
 
         }
     }
