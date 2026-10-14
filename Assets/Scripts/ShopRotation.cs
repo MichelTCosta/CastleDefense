@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ShopRotation : MonoBehaviour
@@ -7,10 +8,12 @@ public class ShopRotation : MonoBehaviour
     public List<GameObject> shopTurretsCommon = new List<GameObject>();
     public List<GameObject> shopTurretsUncommon = new List<GameObject>();
     public List<GameObject> shopTurretsRare = new List<GameObject>();
+    public Transform spawnSentryPos;
 
     public List<Transform> itensPos = new List<Transform>();
 
     private List<GameObject> spawnedTurrets = new List<GameObject>();
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,6 +25,23 @@ public class ShopRotation : MonoBehaviour
     void Update()
     {
         
+    }
+
+    void OnEnable()
+    {
+        PlayerBase.OnWeaponBought += SpawnBoughtWeapon;
+    }
+
+
+    void OnDisable()
+    {
+        PlayerBase.OnWeaponBought -= SpawnBoughtWeapon;
+    }
+
+    void SpawnBoughtWeapon(GameObject weapon)
+    {
+
+        Instantiate(weapon, spawnSentryPos.position, Quaternion.identity);
     }
 
     void RotateShop()
@@ -67,6 +87,9 @@ public class ShopRotation : MonoBehaviour
             spawnedTurrets.Clear();
         }
     }
+
+
+
 
 
     
