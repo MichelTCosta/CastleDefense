@@ -1,16 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System.Collections;
+
 
 public class EnemyWaveSpawner : MonoBehaviour
 {
     [SerializeField]private Transform[] enemySpawns;
     
     [SerializeField]private GameObject enemyPrefab;
+    [SerializeField]private GameObject bossPrefab;
 
 
     private bool isSpawning;
     private bool blockSpawns;
+
+
 
     [SerializeField]private int enemyWaveNumbers;
 
@@ -19,19 +22,23 @@ public class EnemyWaveSpawner : MonoBehaviour
 
     [SerializeField]private int numberOfEnemysSpawned;
     [SerializeField]private int spawnedEnemysLimit;
-    public float timeBetweenWavesCounter;
+    public static float timeBetweenWavesCounter;
+
+    public int waveNumber = 1;
+
+    public bool bossWave;
 
 
     [SerializeField]private Transform objectiveTransform;
 
     public Transform closestTarget;
 
-    private List<Transform> aliveEnemys = new List<Transform>{}; 
+    public List<Transform> aliveEnemys = new List<Transform>{}; 
     private float enemyDistaceObjective;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         timeBetweenWavesCounter = timeBetweenWaves;
     }
@@ -39,6 +46,8 @@ public class EnemyWaveSpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+
         if(isSpawning == false && timeBetweenWavesCounter > 0)
         {
             timeBetweenWavesCounter -= Time.deltaTime;
@@ -49,40 +58,21 @@ public class EnemyWaveSpawner : MonoBehaviour
             }
         }
 
-
-
-    }
-
-
-
-
-    private void SpawnEnemy()
-    {
-        for (int i = 0; i < enemyWaveNumbers; i++)
-        {
-
-            if(aliveEnemys.Count >= spawnedEnemysLimit) blockSpawns = true;
-            if(blockSpawns) return;
-
-
-            numberOfEnemysSpawned++;
-            int RanNum = Random.Range(0, enemySpawns.Length);
-            GameObject enemy = Instantiate(enemyPrefab, enemySpawns[RanNum].position, enemyPrefab.transform.rotation);
-            aliveEnemys.Add(enemy.transform);
-            enemy.GetComponent<EnemyObjectiveAttack>().gateObjective = objectiveTransform;
-            enemy.GetComponent<EnemyBaseStats>().waveSpawner = this;
-                
-            
-        }
-    }
-    
-
-    void FixedUpdate()
-    {
         FindClosestTarget();
 
-        if(isSpawning && numberOfEnemysSpawned == enemyWaveNumbers && aliveEnemys.Count <= 0)
+        if(isSpawning && numberOfEnemysSpawned == enemyWaveNumbers && aliveEnemys.Count <= 0 ) //Wave Manager
         {
+            Debug.Log("manager working");
+            waveNumber ++;
+
+            if(waveNumber == 2)
+            {
+                bossWave = true;
+
+            } 
+            
+
+
             float nextWaveNumbers = enemyWaveNumbers * nextWaveMultiplayer;
             enemyWaveNumbers = (int)nextWaveNumbers;
             numberOfEnemysSpawned = 0;
@@ -95,8 +85,50 @@ public class EnemyWaveSpawner : MonoBehaviour
             blockSpawns = false;
             SpawnEnemy();
         }
-            
+                
+
+
+
     }
+
+
+
+
+    private void SpawnEnemy()
+    {
+        if (bossWave)
+        {
+
+                int rNum = Random.Range(0, enemySpawns.Length);
+                GameObject boss = Instantiate(bossPrefab, enemySpawns[rNum].position, bossPrefab.transform.rotation);
+                boss.GetComponent<EnemyObjectiveAttack>().gateObjective = objectiveTransform;
+                boss.GetComponent<EnemyBaseStats>().waveSpawner = this;
+                aliveEnemys.Add(boss.transform);
+                bossWave = false;
+                numberOfEnemysSpawned = enemyWaveNumbers;
+        }
+        else
+        {
+            for (int i = 0; i < enemyWaveNumbers; i++)
+            {
+                if(aliveEnemys.Count >= spawnedEnemysLimit) blockSpawns = true;
+                if(blockSpawns) return;
+                numberOfEnemysSpawned++;
+                int RanNum = Random.Range(0, enemySpawns.Length);
+                GameObject enemy = Instantiate(enemyPrefab, enemySpawns[RanNum].position, enemyPrefab.transform.rotation);
+                aliveEnemys.Add(enemy.transform);
+                enemy.GetComponent<EnemyObjectiveAttack>().gateObjective = objectiveTransform;
+                enemy.GetComponent<EnemyBaseStats>().waveSpawner = this;
+                 
+            }
+            
+        }
+
+
+    }
+    
+
+
 
 
 

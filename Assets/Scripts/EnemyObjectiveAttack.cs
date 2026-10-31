@@ -12,6 +12,10 @@ public class EnemyObjectiveAttack : MonoBehaviour
 
     private bool inAttackRange;
 
+    public float attackDelay;
+
+    private float nextAttackTime;
+
 
     //References
     private NavMeshAgent agent;
@@ -27,13 +31,13 @@ public class EnemyObjectiveAttack : MonoBehaviour
     }
 
     // Update is called once per frame
-    void FixedUpdate()
+    void Update()
     {
         DistanceFromGate();
     }
 
 
-    private void DamageObjective()
+    private void DamageObjective() // on the animation
     {
         if(inAttackRange == false) return;
         gateObjective.GetComponent<ObjectiveHealth>().TakeDamage(damage, transform);
@@ -51,8 +55,12 @@ public class EnemyObjectiveAttack : MonoBehaviour
         if(distance <= attackDistance * attackDistance)
         {
             inAttackRange = true;
-            animator.SetTrigger("Attack");
             agent.isStopped = true;
+            if(Time.time >= nextAttackTime)
+            {
+                animator.SetTrigger("Attack");
+                nextAttackTime = Time.time + attackDelay;
+            }
         }
         else
         {

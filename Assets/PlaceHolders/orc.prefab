@@ -98,6 +98,7 @@ MonoBehaviour:
   damage: 1
   gateObjective: {fileID: 0}
   attackDistance: 2
+  attackDelay: 0
 --- !u!114 &2557103436669343917
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -110,7 +111,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1875ac92dca919f408d44db8f6fc2fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyBaseStats
-  health: 10
+  health: 5995
   waveSpawner: {fileID: 0}
   enemyXPDrop: 2
   monsterDropMoney: 5
